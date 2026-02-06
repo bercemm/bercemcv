@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV | Berçem Uçar</title>
+
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --card:#ffffff;
+      --card2:#fff0f8;
+      --text:#1b1b1f;
+      --muted:#5c5c6b;
+      --line:rgba(0,0,0,.08);
+
+      --pink:#ff3dbd;
+      --pink2:#ff7ad9;
+      --shadow: 0 18px 50px rgba(0,0,0,.12);
+      --radius:18px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+
+    body{
+      background:
+        radial-gradient(900px 650px at 15% 0%, rgba(255,61,189,.12), transparent 60%),
+        radial-gradient(1000px 750px at 90% 5%, rgba(255,122,217,.14), transparent 60%),
+        radial-gradient(900px 650px at 50% 110%, rgba(255,61,189,.10), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      padding:34px;
+      overflow-x:hidden;
+    }
+
+    /* soft floating blob */
+    .glow{
+      position:fixed;
+      width:600px;height:600px;
+      border-radius:50%;
+      filter: blur(55px);
+      opacity:.30;
+      z-index:-1;
+      pointer-events:none;
+      animation: float 10s ease-in-out infinite;
+      background: radial-gradient(circle at 30% 30%, rgba(255,61,189,.35), transparent 65%);
+      left:-180px;
+      top:45%;
+    }
+
+    .glow.g2{
+      background: radial-gradient(circle at 30% 30%, rgba(255,122,217,.35), transparent 65%);
+      right:-220px;
+      left:auto;
+      top:-160px;
+      animation-duration: 12s;
+      opacity:.25;
+    }
+
+    @keyframes float{
+      0%,100%{transform: translate(0,0) scale(1);}
+      50%{transform: translate(45px,-25px) scale(1.05);}
+    }
+
+    .wrap{
+      max-width:1150px;
+      margin:auto;
+      display:grid;
+      grid-template-columns: 370px 1fr;
+      gap:18px;
+      animation: pageIn .8s ease both;
+    }
+
+    @keyframes pageIn{
+  from{opacity:0;transform: translateY(30px) scale(.98); filter: blur(6px);}
+  to{opacity:1;transform: translateY(0) scale(1); filter: blur(0);}
+}
+
+
+    .panel{
+      background: var(--card);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* LEFT */
+    .left{
+      padding:22px 20px;
+      background: linear-gradient(180deg, #ffffff, var(--card2));
+    }
+
+    .profile{
+      padding:16px;
+      border-radius:18px;
+      background: rgba(255,61,189,.06);
+      border:1px solid rgba(255,61,189,.12);
+      display:flex;
+      gap:14px;
+      align-items:center;
+      transition:.35s ease;
+      position: relative;
+      overflow: hidden;
+
+    }
+
+    .profile:hover{
+      transform: translateY(-4px);
+      border-color: rgba(255,61,189,.20);
+      background: rgba(255,61,189,.09);
+    }
+
+    .profile::after{
+  content:"";
+  position:absolute;
+  top:-40%;
+  left:-60%;
+  width:240px;
+  height:240px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: rotate(25deg);
+  animation: shine 3.5s ease-in-out infinite;
+  opacity: .5;
+}
+
+@keyframes shine{
+  0%{transform: translateX(-180px) rotate(25deg); opacity:0;}
+  40%{opacity:.6;}
+  100%{transform: translateX(520px) rotate(25deg); opacity:0;}
+}
+
+.hero{
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(255,61,189,.20), transparent 60%);
+  top:-180px;
+  right:-160px;
+  animation: heroGlow 6s ease-in-out infinite;
+  opacity:.7;
+}
+
+@keyframes heroGlow{
+  0%,100%{transform: scale(1) translate(0,0);}
+  50%{transform: scale(1.15) translate(-20px,20px);}
+}
+
+    /* IMAGE AREA */
+   .photo{
+  width:130px;
+  height:130px;
+  border-radius:22px;
+  background: linear-gradient(135deg, var(--pink), var(--pink2));
+  padding:4px;
+  flex:0 0 auto;
+  transition: .35s ease;
+  box-shadow: 0 14px 35px rgba(255,61,189,.22);
+}
+
+
+   .photo img{
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  object-fit:cover;
+  background:white;
+  transition: .35s ease;
+}
+.profile:hover .photo{
+  transform: scale(1.05);
+  box-shadow: 0 18px 50px rgba(255,61,189,.30);
+}
+
+.profile:hover .photo img{
+  transform: scale(1.08);
+}
+
+
+    .name{
+      font-weight:950;
+      font-size:18px;
+      line-height:1.2;
+    }
+
+    .role{
+      margin-top:5px;
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.55;
+    }
+
+    .mini-badges{
+      margin-top:10px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(255,61,189,.10);
+      border:1px solid rgba(255,61,189,.14);
+      color:#7a104e;
+      font-weight:800;
+      transition:.25s ease;
+    }
+
+    .badge:hover{
+      transform: translateY(-2px);
+      background: rgba(255,61,189,.14);
+    }
+
+    .box{
+      margin-top:16px;
+      padding:15px;
+      border-radius:18px;
+      background: #ffffff;
+      border:1px solid rgba(0,0,0,.06);
+      animation: rise .8s ease both;
+    }
+
+    @keyframes rise{
+      from{opacity:0;transform: translateY(10px);}
+      to{opacity:1;transform: translateY(0);}
+    }
+
+    .title{
+      font-size:12px;
+      letter-spacing:1px;
+      font-weight:950;
+      text-transform:uppercase;
+      color:#8b125a;
+      margin-bottom:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .title span{
+      font-size:12px;
+      text-transform:none;
+      letter-spacing:0;
+      font-weight:650;
+      color:var(--muted);
+    }
+
+    .contact-row{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      margin:10px 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .icon{
+      width:26px;height:26px;
+      border-radius:9px;
+      background: rgba(255,61,189,.08);
+      border:1px solid rgba(255,61,189,.10);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex:0 0 auto;
+      transition:.25s ease;
+    }
+
+    a{
+      color: var(--text);
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    a:hover{
+      color: var(--pink);
+      text-decoration:underline;
+    }
+
+    /* skill bars */
+    .skill{ margin:10px 0 14px; }
+
+    .skill-top{
+      display:flex;
+      justify-content:space-between;
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:8px;
+      font-weight:700;
+    }
+
+    .bar{
+      height:10px;
+      border-radius:999px;
+      background: rgba(0,0,0,.05);
+      border:1px solid rgba(0,0,0,.06);
+      overflow:hidden;
+    }
+
+    .fill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg, var(--pink), var(--pink2));
+      animation: fill 1.3s ease forwards;
+    }
+
+    @keyframes fill{ to{width: var(--w);} }
+
+    /* RIGHT */
+    .right{
+      padding:22px;
+      background: #ffffff;
+    }
+
+    .hero{
+      padding:18px;
+      border-radius:18px;
+      background: linear-gradient(135deg, rgba(255,61,189,.10), rgba(255,122,217,.10));
+      border:1px solid rgba(255,61,189,.12);
+      transition:.35s ease;
+    }
+
+    .hero:hover{
+      transform: translateY(-4px);
+      border-color: rgba(255,61,189,.20);
+    }
+
+    .hero h2{
+      font-size:26px;
+      font-weight:980;
+      margin-bottom:8px;
+    }
+
+    .hero p{
+      color:#3c3c45;
+      font-size:14px;
+      line-height:1.9;
+      max-width: 740px;
+    }
+
+    .hero strong{
+      color:#7a104e;
+    }
+
+    .buttons{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:10px 14px;
+      border-radius:14px;
+      font-weight:950;
+      font-size:13px;
+      cursor:pointer;
+      border:none;
+      transition:.25s ease;
+      display:inline-block;
+    }
+
+    .btn.secondary{
+      background: #ffffff;
+      border:1px solid rgba(0,0,0,.08);
+      color: #1b1b1f;
+    }
+
+    .btn.secondary:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,61,189,.35);
+    }
+
+    .grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+
+    .card{
+      padding:16px;
+      border-radius:18px;
+      background: #ffffff;
+      border:1px solid rgba(0,0,0,.06);
+      transition:.3s ease;
+    }
+
+    .card:hover{
+      transform: translateY(-3px);
+      border-color: rgba(255,61,189,.20);
+      box-shadow: 0 12px 30px rgba(255,61,189,.10);
+    }
+
+    .card h3{
+      font-size:16px;
+      margin-bottom:10px;
+      font-weight:980;
+      color:#7a104e;
+    }
+
+    .card p{
+      font-size:14px;
+      color:#3c3c45;
+      line-height:1.8;
+    }
+
+    .block{
+      margin-top:16px;
+      padding:18px;
+      border-radius:18px;
+      background: #ffffff;
+      border:1px solid rgba(0,0,0,.06);
+    }
+
+    .block h3{
+      font-size:16px;
+      font-weight:980;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:14px;
+      color:#7a104e;
+    }
+
+    .dot{
+      width:10px;height:10px;
+      border-radius:50%;
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      box-shadow: 0 0 0 6px rgba(255,61,189,.12);
+    }
+
+    .timeline{
+      border-left: 1px dashed rgba(0,0,0,.15);
+      padding-left: 14px;
+    }
+
+    .item{
+      padding:12px 0 12px 16px;
+      position:relative;
+      animation: slide .7s ease both;
+    }
+
+    @keyframes slide{
+      from{opacity:0;transform: translateY(10px);}
+      to{opacity:1;transform: translateY(0);}
+    }
+
+    .item::before{
+      content:"";
+      position:absolute;
+      left:-7px; top:18px;
+      width:12px;height:12px;
+      border-radius:50%;
+      background: white;
+      border:2px solid rgba(255,61,189,.55);
+      box-shadow: 0 0 0 5px rgba(255,61,189,.10);
+    }
+
+    .item-title{
+      font-weight:980;
+      font-size:14px;
+      color:#1b1b1f;
+    }
+
+    .item-sub{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.7;
+    }
+
+    ul{
+      margin-top:10px;
+      padding-left:18px;
+      color:#3c3c45;
+      font-size:14px;
+      line-height:1.75;
+    }
+
+    ul li{ margin:6px 0; }
+
+    .footer-note{
+      margin-top:16px;
+      padding:16px;
+      border-radius:18px;
+      border:1px solid rgba(255,61,189,.18);
+      background: linear-gradient(135deg, rgba(255,61,189,.08), rgba(255,122,217,.08));
+      color:#3c3c45;
+      line-height:1.9;
+      font-size:14px;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    .footer-note strong{
+      color:#7a104e;
+    }
+
+    @keyframes pulse{
+      0%,100%{transform: scale(1);}
+      50%{transform: scale(1.01);}
+    }
+
+    @media(max-width: 980px){
+      .wrap{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr;}
+    }
+
+    @media print{
+      body{background:white;color:#111;padding:0;}
+      .glow{display:none;}
+      .btn{display:none;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow"></div>
+  <div class="glow g2"></div>
+
+  <div class="wrap">
+
+    <!-- LEFT -->
+    <aside class="panel left">
+
+      <div class="profile">
+
+        <!-- FOTO EKLEME ALANI -->
+        <!-- Fotoğraf eklemek için: photo.jpg dosyasını bu html ile aynı klasöre koy -->
+        <div class="photo">
+          <img src="WhatsApp Image 2025-05-14 at 18.46.41.jpeg" alt="Berçem Uçar Profil Fotoğrafı">
+        </div>
+
+        <div>
+          <div class="name">Berçem Uçar</div>
+          <div class="role">
+            Web Tasarımcı & Yazılım Geliştirici Adayı<br>
+            WordPress • Elementor • Wix • HTML/CSS
+          </div>
+
+          <div class="mini-badges">
+            <div class="badge">Modern Tasarım</div>
+            <div class="badge">Animasyon Seven</div>
+            <div class="badge">Kariyer Odaklı</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box">
+        <div class="title">İletişim <span>Hızlı</span></div>
+
+        <div class="contact-row">
+          <div class="icon">📞</div>
+          <div><a href="tel:+905521324737">0552 132 47 37</a></div>
+        </div>
+
+        <div class="contact-row">
+          <div class="icon">✉️</div>
+          <div><a href="mailto:brcmmucr@hotmail.com">brcmmucr@hotmail.com</a></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="title">Yetenekler <span>Seviyeler</span></div>
+
+        <div class="skill">
+          <div class="skill-top"><span>WordPress / Elementor</span><span>%70</span></div>
+          <div class="bar"><div class="fill" style="--w:70%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-top"><span>Wix</span><span>%80</span></div>
+          <div class="bar"><div class="fill" style="--w:80%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-top"><span>HTML / CSS</span><span>%88</span></div>
+          <div class="bar"><div class="fill" style="--w:88%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-top"><span>SEO (On-Page / Local)</span><span>%70</span></div>
+          <div class="bar"><div class="fill" style="--w:70%"></div></div>
+        </div>
+
+      </div>
+
+      <div class="box">
+        <div class="title">Kişisel Profil <span>Karakter</span></div>
+        <div style="color:#3c3c45;font-size:14px;line-height:1.9;">
+          Öğrenmeyi seven, araştırmacı ve gelişime açık biriyim.
+          WordPress ve web tasarım alanında kendimi geliştirdim.
+          Animasyonlu ve etkileyici tasarımlar üretmeyi seviyorum.
+          Hedefim: uzun vadede yazılım geliştirici yolunda ilerlemek.
+        </div>
+      </div>
+
+    </aside>
+
+
+    <!-- RIGHT -->
+    <main class="panel right">
+
+      <div class="hero">
+        <h2>Web Tasarımcı & Yazılım Geliştirici Adayı</h2>
+        <p>
+          Web tasarım benim için sadece güzel bir görünüm değil;
+          aynı zamanda <strong>kullanıcı deneyimi</strong>, <strong>hız</strong>,
+          <strong>mobil uyumluluk</strong> ve <strong>dönüşüm</strong> demek.
+          WordPress & Elementor ile sayfa kurulumları yaptım, Wix üzerinde tasarımlar geliştirdim ve
+          HTML/CSS ile modern arayüzler oluşturdum. <br><br>
+          Bu pozisyonu bir kariyer fırsatı olarak görüyorum ve kendimi geliştirerek
+          yazılım geliştirici yolunda ilerlemek istiyorum.
+        </p>
+
+        <div class="buttons">
+          <button class="btn secondary" onclick="window.print()">PDF / Yazdır</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Neden Bu Pozisyon?</h3>
+          <p>
+            Bu ilan benim için sadece bir iş değil, uzun vadeli kariyer hedefimin başlangıcı.
+            Öğrenmeye açım, disiplinliyim ve gelişmek için sürekli üretmeye devam ediyorum.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Güçlü Yanlarım</h3>
+          <p>
+            Tasarım zevki yüksek, detaylara önem veren, modern UI trendlerini takip eden bir yapım var.
+            Hazır tasarımla yetinmem; daha etkileyici ve farklı işler üretmeyi severim.
+          </p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3><span class="dot"></span> Eğitim</h3>
+        <div class="timeline">
+          <div class="item">
+            <div class="item-title">Yazılım Mühendisliği Mezunu</div>
+            <div class="item-sub">2021 – 2025</div>
+            <ul>
+              <li>Yazılım geliştirme temelleri, algoritma mantığı ve problem çözme</li>
+              <li>Kendini geliştirme odaklı proje üretme yaklaşımı</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3><span class="dot"></span> Deneyim / Projeler</h3>
+        <div class="timeline">
+
+          <div class="item">
+            <div class="item-title">WordPress & Elementor Projeleri</div>
+            <div class="item-sub">Landing Page • Blog Yapısı • Mobil Uyum • Tasarım Düzeni</div>
+            <ul>
+              <li>Elementor ile modern ve dönüşüm odaklı sayfalar oluşturdum.</li>
+              <li>SEO uyumlu başlık yapısı ve içerik düzeni kullandım.</li>
+              <li>Butonlar, iletişim akışı ve kullanıcı deneyimi geliştirmeleri yaptım.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="item-title">Wix Tasarım Çalışmaları</div>
+            <div class="item-sub">Modern UI • Responsive Tasarım</div>
+            <ul>
+              <li>Wix üzerinde farklı sayfa düzenleri ve şık tasarımlar geliştirdim.</li>
+              <li>Mobil uyumluluk ve kullanıcı deneyimini önceliklendirdim.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="item-title">HTML / CSS ile Özel Tasarım Çalışmaları</div>
+            <div class="item-sub">Animasyon • Hover Efektleri • Modern Arayüz</div>
+            <ul>
+              <li>HTML/CSS ile modern bileşenler ve özel sayfa tasarımları ürettim.</li>
+              <li>Animasyonlu ve farklı tasarımlar yapmayı seviyorum.</li>
+              <li>Tasarım tarafında kendimi sürekli geliştiriyorum.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <strong>Motivasyon:</strong><br>
+        Bu pozisyon benim için bir başlangıç. WordPress tarafında uzmanlaşıp,
+        eğitimlerle kendimi geliştirerek yazılım geliştirici yolunda ilerlemek istiyorum.
+        Disiplinliyim, öğrenmeye açım ve uzun vadeli hedefim için çalışmaya hazırım.
+      </div>
+
+    </main>
+
+  </div>
+</body>
+</html>
